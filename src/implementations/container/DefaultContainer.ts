@@ -88,7 +88,7 @@ export class DefaultContainer<B extends Dependencies> implements Container<B> {
     public make<K extends keyof B>(name: K, ...args: Parameters<B[K]>): ReturnType<B[K]> {
         const singletonFactory = this.singletonBindings[name];
         if (singletonFactory) {
-            if (!this.instances[name]) {
+            if (!Object.hasOwn(this.instances, name)) {
                 this.instances[name] = singletonFactory(...args) as ReturnType<B[K]>;
             }
             return this.instances[name] as ReturnType<B[K]>;
