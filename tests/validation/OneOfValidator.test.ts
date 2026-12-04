@@ -17,7 +17,7 @@ testValidatorContract(
     ],
 );
 
-describe('OneOfValidator', () => {
+describe('oneOfValidator', () => {
     it('compares values with Object.is and copies the allowed list', () => {
         const allowed = ['draft', 'published'];
         const validator = new OneOfValidator(allowed);
