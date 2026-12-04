@@ -5,8 +5,8 @@ export enum LogLevel {
 }
 
 export interface Logger {
-    error: (message: string) => void
-    warning: (message: string) => void
-    info: (message: string) => void
-    log: (level: LogLevel, message: string) => void
+    error: (message: string, details?: unknown) => void
+    warn: (message: string, details?: unknown) => void
+    info: (message: string, details?: unknown) => void
+    log: (level: LogLevel, message: string, details?: unknown) => void
 }

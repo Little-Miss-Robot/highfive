@@ -14,21 +14,19 @@ enum LogLevel {
 }
 
 interface Logger {
-    error(message: string): void;
-    warning(message: string): void;
-    info(message: string): void;
-    log(level: LogLevel, message: string): void;
+    error: (message: string, details?: unknown) => void
+    warn: (message: string, details?: unknown) => void
+    info: (message: string, details?: unknown) => void
+    log: (level: LogLevel, message: string, details?: unknown) => void
 }
 ```
 
 ## Requirements
 
-1. `error`, `warning`, `info`, and `log` **MUST** be synchronous and **MUST** return `undefined`.
-2. `error` **MUST** accept a string message. `warning` and `info` **MUST** do the same.
-3. `log` **MUST** accept `LogLevel.ERROR`, `LogLevel.WARNING`, and `LogLevel.INFO` together with a string message.
-4. `error` **SHOULD** have the same effect as `log(LogLevel.ERROR, message)`. The same **SHOULD** hold for `warning` with `LogLevel.WARNING`, and for `info` with `LogLevel.INFO`.
-
-An implementation **MAY** write the message somewhere, and it **MAY** discard every message. Discarding still satisfies requirements 1 through 3.
+1. `error`, `warn`, `info`, and `log` **MUST** be synchronous and **MUST** return `undefined`.
+2. Each method **MUST** accept a string message and an optional details value of any JavaScript type. Omitted details and explicit `undefined` **MUST** have the same effect. Values such as `null`, `false`, `0`, and `''` **MUST** be treated as supplied details.
+3. `log` **MUST** accept `LogLevel.ERROR`, `LogLevel.WARNING`, and `LogLevel.INFO`. For the same message and details, each level **SHOULD** have the same effect as the corresponding call to `error`, `warn`, or `info`.
+4. An implementation **MAY** discard log records. When it emits a record, it **MUST** preserve the message text and **SHOULD** include a representation of any supplied details. The representation is implementation-defined.
 
 ## Conformance
 
