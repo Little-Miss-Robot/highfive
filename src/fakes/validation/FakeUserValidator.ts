@@ -1,5 +1,9 @@
 import type { Validator } from '@contracts/validation/Validator';
-import { ValidationError } from '@errors/ValidationError';
+import { BooleanValidator } from '@implementations/validation/BooleanValidator';
+import { NumberValidator } from '@implementations/validation/NumberValidator';
+import { ObjectValidator } from '@implementations/validation/ObjectValidator';
+import { OptionalValidator } from '@implementations/validation/OptionalValidator';
+import { StringValidator } from '@implementations/validation/StringValidator';
 
 export interface FakeUser {
     name: string
@@ -7,27 +11,16 @@ export interface FakeUser {
     isAdmin?: boolean
 }
 
-function isUser(value: unknown): value is FakeUser {
-    return typeof value === 'object'
-        && value !== null
-        && 'name' in value
-        && 'age' in value
-        && typeof value.name === 'string'
-        && typeof value.age === 'number'
-        && (!('isAdmin' in value) || typeof value.isAdmin === 'boolean');
-}
-
 export class FakeUserValidator implements Validator<FakeUser> {
-    validate(value: unknown): FakeUser {
-        if (!isUser(value)) {
-            throw new ValidationError([
-                {
-                    path: [],
-                    message: 'Value is not a user',
-                },
-            ]);
-        }
+    private readonly user = new ObjectValidator({
+        name: new StringValidator(),
+        age: new NumberValidator(),
+        isAdmin: new OptionalValidator(new BooleanValidator()),
+    });
 
-        return value;
+    public validate(value: unknown): FakeUser {
+        const { name, age, isAdmin } = this.user.validate(value);
+
+        return isAdmin === undefined ? { name, age } : { name, age, isAdmin };
     }
 }
