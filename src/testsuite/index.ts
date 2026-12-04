@@ -10,8 +10,6 @@ export * from './execution/testDeduplicatorContract';
 export * from './execution/testRetryPolicyContract';
 export * from './execution/testTimeoutContract';
 export * from './filesystem/testFilesystemContract';
-export * from './http/testHttpAuthContract';
-export * from './http/testHttpClientContract';
 export * from './identifiers/testIdGeneratorContract';
 export * from './logger/testLoggerContract';
 export * from './navigation/testUrlBuilderContract';

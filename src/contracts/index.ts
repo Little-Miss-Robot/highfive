@@ -11,8 +11,6 @@ export * from './execution/Deduplicator';
 export * from './execution/RetryPolicy';
 export * from './execution/Timeout';
 export * from './filesystem/Filesystem';
-export * from './http/HttpAuth';
-export * from './http/HttpClient';
 export * from './identifiers/IdGenerator';
 export * from './logger/Logger';
 export * from './navigation/UrlBuilder';

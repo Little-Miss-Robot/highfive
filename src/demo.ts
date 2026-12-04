@@ -16,7 +16,6 @@ import { clockProvider } from '@implementations/clock/provider';
 import { DefaultContainer } from '@implementations/container/DefaultContainer';
 import { InMemoryEventBus } from '@implementations/events/InMemoryEventBus';
 import { executionProvider } from '@implementations/execution/provider';
-import { httpProvider } from '@implementations/http/provider';
 import { identifiersProvider } from '@implementations/identifiers/provider';
 import { loggerProvider } from '@implementations/logger/provider';
 import { serializerProvider } from '@implementations/serializer/provider';
@@ -50,7 +49,6 @@ const container = new DefaultContainer<{
     events: () => EventBus<Events>
 }>()
     .register(clockProvider)
-    .register(httpProvider)
     .register(executionProvider)
     .register(identifiersProvider)
     .register(cacheProvider)
@@ -59,7 +57,7 @@ const container = new DefaultContainer<{
     .singleton('events', () => new InMemoryEventBus())
 ;
 
-const { clock, http, logger, cache, events, deduplicator, idGenerator, serializer, retryPolicy } = createFacades(container);
+const { clock, logger, cache, events, deduplicator, idGenerator, serializer, retryPolicy } = createFacades(container);
 
 // Events
 events().on('received', (dadjoke) => {
@@ -100,6 +98,15 @@ class DadjokeService {
     @cached(cache(), 'dadjoke', 4000, { serializer: serializer() })
     @singleFlight(deduplicator(), idGenerator())
     static async get(): Promise<Dadjoke> {
+        return {
+            id: '1',
+            joke: 'Mopje',
+            received: new Date(),
+            extra: {
+                url: 'http://icanhazdadjoke.com',
+            },
+        };
+        /*
         const response = await http().get('https://icanhazdadjoke.com/', {
             headers: { Accept: 'application/json' },
         });
@@ -108,17 +115,22 @@ class DadjokeService {
             apiDadjokeValidator.validate(
                 await response.json(),
             ),
-        );
+        ); */
     }
 }
 
 const dadjokeApiService = {
     get: createFlow(async () => {
+        return {
+            joke: 'lol',
+        };
+        /*
         const response = await http().get('https://icanhazdadjoke.com/', {
             headers: { Accept: 'application/json' },
         });
 
         return response.json();
+         */
     })
         .use(withRetry(retryPolicy()))
         .use(withValidate(apiDadjokeValidator))

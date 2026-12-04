@@ -35,8 +35,6 @@ are in [`specs/`](./specs). Those documents use the key words defined by
 - [RetryPolicy](#retrypolicy)
 - [Timeout](#timeout)
 - [Filesystem](#filesystem)
-- [HttpAuth](#httpauth)
-- [HttpClient](#httpclient)
 - [IdGenerator](#idgenerator)
 - [Logger](#logger)
 - [UrlBuilder](#urlbuilder)
@@ -228,56 +226,6 @@ const response = await deduplicator.run('current-user', () =>
 
 Highfive defines this contract and does not include a filesystem
 implementation.
-
-## HttpAuth
-
-[Specification](./specs/http-auth.md)
-
-`HttpAuth` transforms an HTTP request before it is sent.
-
-`BearerHttpAuth(getToken)` obtains a token asynchronously and adds an
-`Authorization: Bearer <token>` header. `getToken` receives the request's
-`AbortSignal`.
-
-## HttpClient
-
-[Specification](./specs/http-client.md)
-
-`HttpClient` sends `GET`, `POST`, `PUT`, `PATCH`, and `DELETE` requests.
-
-`FetchHttpClient(auth?)` uses the global `fetch`. It resolves with the native
-`Response` for successful responses and rejects with `HttpStatusError` for
-non-2xx responses. `HttpStatusError` exposes the response `status`.
-
-```ts
-import {
-    BearerHttpAuth,
-    FetchHttpClient,
-    HttpStatusError,
-} from '@littlemissrobot/highfive';
-
-const auth = new BearerHttpAuth(signal =>
-    tokenStore.getAccessToken({ signal }),
-);
-const http = new FetchHttpClient(auth);
-
-try {
-    const response = await http.post('/api/tasks', {
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: 'Ship it' }),
-    });
-
-    const task = await response.json();
-}
-catch (error) {
-    if (error instanceof HttpStatusError && error.status === 401) {
-        // Handle an expired or invalid session.
-    }
-    else {
-        throw error;
-    }
-}
-```
 
 ## IdGenerator
 
@@ -522,8 +470,6 @@ Reusable Vitest contract suites are exported from the package's
 - `testRetryPolicyContract`
 - `testTimeoutContract`
 - `testFilesystemContract`
-- `testHttpAuthContract`
-- `testHttpClientContract`
 - `testIdGeneratorContract`
 - `testLoggerContract`
 - `testUrlBuilderContract`
@@ -586,12 +532,8 @@ Available providers are:
 - `diagnosticsProvider`
 - `executionProvider`
 - `cacheProvider`
-- `httpProvider`
 - `analyticsProvider`
 - `serializerProvider`
-
-`http` reads `httpAuth` when `http` is first resolved. Replace the `httpAuth`
-singleton before that resolution when requests need authentication.
 
 `InMemoryEventBus` has no provider. Bind it, or any other application service,
 on the container. Pass the extra bindings as the container's type argument so
@@ -648,7 +590,6 @@ import {
     cached,
     DefaultRetryPolicy,
     DefaultTimeout,
-    FetchHttpClient,
     InMemoryCache,
     retry,
     SystemClock,
@@ -658,7 +599,6 @@ import {
 const cache = new InMemoryCache(new SystemClock());
 const retryPolicy = new DefaultRetryPolicy();
 const deadlines = new DefaultTimeout();
-const http = new FetchHttpClient();
 
 class UserService {
     @cached(cache, (id: string) => `user:${id}`, 60_000)
