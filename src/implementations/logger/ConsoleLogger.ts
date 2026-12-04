@@ -9,26 +9,41 @@ export class ConsoleLogger implements Logger {
         this.clock = clock;
     }
 
-    public log(level: LogLevel, message: string): void {
+    public log(level: LogLevel, message: string, details?: unknown): void {
         switch (level) {
             case LogLevel.INFO:
-                return this.info(message);
+                return this.info(message, details);
             case LogLevel.WARNING:
-                return this.warning(message);
+                return this.warn(message, details);
             case LogLevel.ERROR:
-                return this.error(message);
+                return this.error(message, details);
         }
     }
 
-    public error(message: string): void {
-        console.error(`${this.clock.now().toISOString()} [ERROR] ${message}`);
+    public error(message: string, details?: unknown): void {
+        const timestampedMessage = `${this.clock.now().toISOString()} [ERROR] ${message}`;
+        if (typeof details === 'undefined') {
+            console.error(timestampedMessage);
+            return;
+        }
+        console.error('%s', timestampedMessage, details);
     }
 
-    public info(message: string): void {
-        console.info(`${this.clock.now().toISOString()} [INFO] ${message}`);
+    public info(message: string, details?: unknown): void {
+        const timestampedMessage = `${this.clock.now().toISOString()} [INFO] ${message}`;
+        if (typeof details === 'undefined') {
+            console.info(timestampedMessage);
+            return;
+        }
+        console.info('%s', timestampedMessage, details);
     }
 
-    public warning(message: string): void {
-        console.warn(`${this.clock.now().toISOString()} [WARNING] ${message}`);
+    public warn(message: string, details?: unknown): void {
+        const timestampedMessage = `${this.clock.now().toISOString()} [WARN] ${message}`;
+        if (typeof details === 'undefined') {
+            console.warn(timestampedMessage);
+            return;
+        }
+        console.warn('%s', timestampedMessage, details);
     }
 }

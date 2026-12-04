@@ -1,11 +1,11 @@
 import type { Logger, LogLevel } from '@contracts/logger/Logger';
 
 export class NothingLogger implements Logger {
-    error(_message: string): void {}
+    error(_message: string, _details?: unknown): void {}
 
-    info(_message: string): void {}
+    info(_message: string, _details?: unknown): void {}
 
-    log(_level: LogLevel, _message: string): void {}
+    log(_level: LogLevel, _message: string, _details?: unknown): void {}
 
-    warning(_message: string): void {}
+    warn(_message: string, _details?: unknown): void {}
 }

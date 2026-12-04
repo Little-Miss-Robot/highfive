@@ -1,9 +1,9 @@
 import type { Cache } from '../../src/contracts/cache/Cache';
 import type { Tracer } from '../../src/contracts/diagnostics/Tracer';
+import type { EventBus } from '../../src/contracts/events/EventBus';
 import type { Deduplicator } from '../../src/contracts/execution/Deduplicator';
 import type { RetryPolicy } from '../../src/contracts/execution/RetryPolicy';
 import type { Timeout } from '../../src/contracts/execution/Timeout';
-import type { EventBus } from '../../src/contracts/events/EventBus';
 import type { IdGenerator } from '../../src/contracts/identifiers/IdGenerator';
 import type { Logger } from '../../src/contracts/logger/Logger';
 import type { Serializer } from '../../src/contracts/serializer/Serializer';
@@ -220,7 +220,7 @@ describe('withLog', () => {
         const messages: string[] = [];
         const logger: Logger = {
             error: () => undefined,
-            warning: () => undefined,
+            warn: () => undefined,
             info: (message) => {
                 messages.push(message);
             },
