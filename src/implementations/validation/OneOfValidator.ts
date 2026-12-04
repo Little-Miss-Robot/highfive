@@ -1,7 +1,7 @@
 import type { Validator } from '@contracts/validation/Validator';
 import { ValidationError } from '@errors/ValidationError';
 
-export class OneOfValidator<const T extends readonly [unknown, ...unknown[]]> implements Validator<T[number]> {
+export class OneOfValidator<const T extends readonly unknown[]> implements Validator<T[number]> {
     private readonly allowed: readonly unknown[];
 
     constructor(allowed: T) {
