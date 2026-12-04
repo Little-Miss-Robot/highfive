@@ -760,7 +760,7 @@ uninstall();
 
 ## Runtime requirements
 
-- Node.js 18 or newer, or a modern browser, for the web APIs used by the
+- Node.js 22.13 or newer, or a modern browser, for the web APIs used by the
   included implementations.
 - TypeScript 5 or newer when using decorators.
 - `fetch`, `Headers`, `Response`, and `AbortController` for `FetchHttpClient`
