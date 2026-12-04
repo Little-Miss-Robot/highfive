@@ -23,6 +23,10 @@ interface BoxDependencies extends Dependencies {
     box: () => { n: number }
 }
 
+interface ValueDependencies extends Dependencies {
+    value: () => unknown
+}
+
 export function testContainerContract(
     name: string,
     createContainer: () => Container<ContainerContractDependencies>,
@@ -79,6 +83,23 @@ export function testContainerContract(
             expect(calls).toBe(1);
             expect(first).toBe(second);
             expect(first).toEqual({ label: 'shared' });
+        });
+
+        it.each([false, 0, '', null, undefined, NaN])('caches a singleton that returns %o', (value) => {
+            let calls = 0;
+            const provider: ServiceProvider<ValueDependencies> = {
+                register(context) {
+                    context.singleton('value', () => {
+                        calls++;
+                        return value;
+                    });
+                },
+            };
+            const container = createContainer().register(provider);
+
+            expect(container.make('value')).toBe(value);
+            expect(container.make('value')).toBe(value);
+            expect(calls).toBe(1);
         });
 
         it('replaces a singleton when it is rebound', () => {
